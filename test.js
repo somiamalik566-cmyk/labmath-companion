@@ -1,0 +1,16 @@
+const assert=require("node:assert/strict");
+const {convert,dilution,regression,parsePoints}=require("./calculations");
+assert.equal(convert(1250,"uL","mL"),1.25);
+assert.equal(convert(0,"g","ug"),0);
+assert.throws(()=>convert(3,"g","L"));
+assert.throws(()=>convert("","mL","L"));
+assert.deepEqual(dilution(10,2,50),{initialVolume:10,remainder:40,factor:5});
+assert.throws(()=>dilution(2,10,50));
+assert.throws(()=>dilution(10,0,5));
+const r=regression([[0,1],[1,3],[2,5]]);
+assert.equal(r.slope,2);assert.equal(r.intercept,1);assert.equal(r.r2,1);
+assert.equal(regression([[0,2],[1,2]]).r2,null);
+assert.throws(()=>regression([[1,2],[1,3]]));
+assert.deepEqual(parsePoints("0,1\n1 3"),[[0,1],[1,3]]);
+assert.throws(()=>parsePoints("0,1,2"));
+console.log("14 LabMath assertions passed");
